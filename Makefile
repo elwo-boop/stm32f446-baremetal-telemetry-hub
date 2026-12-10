@@ -13,11 +13,11 @@ DEPS = $(OBJS:.o=.d)
 
 # flags
 ARCH_FLAGS = -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard
-CFLAGS = $(ARCH_FLAGS) -std=c11 -O2 -g3 -Wall -Wextra -Werror\
-		 -ffunction-sections -fdata-sections -MMD -MP -DSTM32F446xx\
-		 -Ithird_party/CMSIS_6/Include -Ithird_party/cmsis-device-f4/Include\
+CFLAGS = $(ARCH_FLAGS) -std=c11 -O2 -g3 -Wall -Wextra -Werror \
+		 -ffunction-sections -fdata-sections -MMD -MP -DSTM32F446xx \
+		 -Ithird_party/CMSIS_6/Include -Ithird_party/cmsis-device-f4/Include \
 		 -Idrivers -Iapp
-LDFLAGS = $(ARCH_FLAGS) -nostdlib -T linker/stm32f446re.ld -Wl,--gc-sections\
+LDFLAGS = $(ARCH_FLAGS) -nostdlib -T linker/stm32f446re.ld -Wl,--gc-sections \
 		  -Wl,-Map=$(BUILD_DIR)/firmware.map
 LDLIBS = -lgcc
 
