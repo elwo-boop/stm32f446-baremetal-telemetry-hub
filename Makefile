@@ -7,7 +7,7 @@ SIZE = $(PREFIX)size
 
 # paths
 BUILD_DIR = build
-SRCS = $(wildcard startup/*.c drivers/*.c app/main.c)
+SRCS = $(wildcard startup/*.c drivers/*.c app/*.c)
 OBJS = $(patsubst %.c,$(BUILD_DIR)/%.o,$(SRCS))
 DEPS = $(OBJS:.o=.d)
 
