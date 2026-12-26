@@ -1,5 +1,4 @@
 #include "spi.h"
-#include "rcc.h"
 
 #include "stm32f4xx.h"
 
@@ -56,16 +55,31 @@ void spi_cs_high(void)
 
 uint8_t spi_transfer(uint8_t tx_byte)
 {
+    while (!(SPI1->SR & SPI_SR_TXE)) {}
+    /* reinterpret 16-bit DR as 8-bit to prevent a second byte SPI transfer */
+    *(volatile uint8_t *)&SPI1->DR = tx_byte;
+    /* RXNE is HIGH at 1 byte or 2 bytes (nothing in between) in RX buf */
+    while (!(SPI1->SR & SPI_SR_RXNE)) {}
 
+    return *(volatile uint8_t *)&SPI1->DR;
 }
 
 void spi_read_reg(uint8_t reg, uint8_t *buf, uint32_t len)
 {
-
+    spi_cs_low();
+    /* b_7 is used to distinguish read(1)/write(0) */
+    spi_transfer(reg | 0x80U);
+    for (uint32_t i = 0U; i < len; i++) {
+        buf[i] = spi_transfer(0x00U);
+    }
+    spi_cs_high(); 
 }
 
 void spi_write_reg(uint8_t reg, uint8_t val)
 {
-
+    spi_cs_low();
+    /* b_7 is used to distinguish read(1)/write(0) */
+    spi_transfer(reg & 0x7FU);
+    spi_transfer(val);
+    spi_cs_high();
 }
-
