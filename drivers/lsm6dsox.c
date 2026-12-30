@@ -5,7 +5,7 @@
 
 bool lsm6dsox_init(void)
 {
-    uint8_t who_this; 
+    uint8_t who_this = (uint8_t)(~LSM6DSOX_VAL_WHO_AM_I);
     spi_read_reg(LSM6DSOX_REG_WHO_AM_I, &who_this, 1U);
  
     if (who_this != LSM6DSOX_VAL_WHO_AM_I) return false;
@@ -21,7 +21,7 @@ bool lsm6dsox_read(struct lsm6dsox_data *out)
 {
     if (!out) return false;
 
-    uint8_t raw[12];
+    uint8_t raw[12] = {0};
 
     spi_read_reg(LSM6DSOX_REG_OUTX_L_G, raw, sizeof(raw));
 

@@ -1,6 +1,8 @@
 #ifndef UART_H
 #define UART_H
 
+#define UART_DEFAULT_BAUD 115200
+
 #include <stdint.h>
 #include <stdbool.h>
 

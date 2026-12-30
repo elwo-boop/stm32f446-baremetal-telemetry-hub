@@ -44,6 +44,6 @@ flash: $(BUILD_DIR)/firmware.elf
 	openocd -f board/st_nucleo_f4.cfg -c "program $< verify reset exit"
 
 clean:
-	rm -rf $(BUILD_DIR) compile_commands.json
+	rm -rf $(BUILD_DIR) compile_commands.json .cache
 
 -include $(DEPS)

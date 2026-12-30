@@ -58,3 +58,25 @@ uint32_t uart_write(const uint8_t *data, uint32_t len)
 
     return written;
 }
+
+void USART2_IRQHandler(void)
+{
+    uint32_t sr = USART2->SR;
+
+    /* handle byte in RX DR */
+    if ((sr & USART_SR_RXNE) != 0U) {
+        uint8_t byte = (uint8_t)(USART2->DR & 0xFFU);
+        (void)rb_push(&s_rx_rb, byte);
+    }
+
+    /* TX DR empty and TXE interrupt enabled */
+    if (((sr & USART_SR_TXE) != 0U) && ((USART2->CR1 & USART_CR1_TXEIE) != 0U)) {
+        uint8_t byte = 0U;
+        if (rb_pop(&s_tx_rb, &byte)) {
+            USART2->DR = byte;
+        } else {
+            /* ring buffer is empty, so disable TXEIE */
+            USART2->CR1 &= ~USART_CR1_TXEIE;
+        }
+    }
+}
